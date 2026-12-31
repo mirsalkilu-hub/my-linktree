@@ -17,11 +17,13 @@ QRIS payments are verified manually and do not renew automatically.
 2. In PayPal, create two subscription plans in USD: **$5 monthly** and **$50 yearly**.
    Add their plan IDs as `PAYPAL_VIP_MONTHLY_PLAN_ID` and
    `PAYPAL_VIP_ANNUAL_PLAN_ID`.
+   Use the subscription plan IDs (usually start with `P-`), not the Product IDs
+   (which start with `PROD-`).
 3. Configure a PayPal webhook for
    `/api/vip/paypal/webhook`, subscribe to
    `BILLING.SUBSCRIPTION.ACTIVATED`, `BILLING.SUBSCRIPTION.UPDATED`,
    `BILLING.SUBSCRIPTION.SUSPENDED`, `BILLING.SUBSCRIPTION.CANCELLED`, and
-   `BILLING.SUBSCRIPTION.EXPIRED`, then set its ID as `PAYPAL_WEBHOOK_ID`.
+   `BILLIfPIRED`, then set its ID as `PAYPAL_WEBHOOK_ID`.
 4. Set `PAYPAL_MODE`, `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`,
    `NEXT_PUBLIC_SITE_URL`, and the plan IDs in the deployment environment. Test with
    sandbox credentials and plans before switching to live credentials and plans.
@@ -91,6 +93,10 @@ BEGIN
       updated_at = now(),
       paypal_subscription_id = NULL,
       paypal_payer_id = NULL;
+
+  UPDATE public.bio_profiles
+  SET ads_enabled = false
+  WHERE user_id = target_user;
 END $$;
 ```
 

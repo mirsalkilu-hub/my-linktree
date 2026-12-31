@@ -218,13 +218,25 @@ export async function POST(request: Request) {
     return NextResponse.json({ approvalUrl });
   } catch (error) {
     console.error("Could not create PayPal VIP subscription:", error);
+    if (error instanceof Error && error.message.includes("PayPal product ID")) {
+      return NextResponse.json(
+        {
+          error:
+            "The configured PayPal value is a product ID, not a subscription plan ID. Use the PayPal subscription plan ID that starts with \"P-\" for the current environment.",
+        },
+        { status: 502 }
+      );
+    }
     if (
       error instanceof PayPalRequestError &&
       error.status === 404 &&
       error.issueCodes.includes("INVALID_RESOURCE_ID")
     ) {
+      const planConfigName = plan === "monthly" ? "PAYPAL_VIP_MONTHLY_PLAN_ID" : "PAYPAL_VIP_ANNUAL_PLAN_ID";
       return NextResponse.json(
-        { error: "PayPal could not find this subscription plan. Check the selected plan ID and PayPal mode." },
+        {
+          error: `PayPal could not find the ${plan === "monthly" ? "monthly" : "annual"} subscription plan. Check ${planConfigName} and make sure it is the PayPal subscription plan ID (starting with "P-") for the current ${process.env.PAYPAL_MODE || "sandbox"} mode.`,
+        },
         { status: 502 }
       );
     }

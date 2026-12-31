@@ -58,7 +58,7 @@ export default function BioQRCodeModal({ url, pageTitle }: BioQRCodeModalProps) 
     try {
       await navigator.clipboard.writeText(svgString);
       toast.success("SVG code copied to the clipboard.");
-    } catch (err) {
+    } catch {
       toast.error("Could not copy the SVG.");
     }
   };

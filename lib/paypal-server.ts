@@ -6,6 +6,25 @@ function requireEnvironmentVariable(name: string) {
   return value;
 }
 
+function normalizePayPalPlanId(value: string | null | undefined, envName: string) {
+  if (!value) {
+    return null;
+  }
+
+  const trimmed = value.trim();
+  if (!trimmed) {
+    return null;
+  }
+
+  if (trimmed.startsWith("PROD-")) {
+    throw new Error(
+      `${envName} looks like a PayPal product ID, not a subscription plan ID. Use the subscription plan ID that starts with "P-".`
+    );
+  }
+
+  return trimmed;
+}
+
 export class PayPalRequestError extends Error {
   constructor(
     message: string,
@@ -44,6 +63,15 @@ export function getPayPalConfig() {
     throw new Error("PAYPAL_MODE must be either sandbox or live.");
   }
 
+  const monthlyPlanId = normalizePayPalPlanId(
+    process.env.PAYPAL_VIP_MONTHLY_PLAN_ID || null,
+    "PAYPAL_VIP_MONTHLY_PLAN_ID"
+  );
+  const annualPlanId = normalizePayPalPlanId(
+    process.env.PAYPAL_VIP_ANNUAL_PLAN_ID || process.env.PAYPAL_VIP_YEARLY_PLAN_ID || null,
+    "PAYPAL_VIP_ANNUAL_PLAN_ID"
+  );
+
   return {
     apiBaseUrl:
       mode === "live"
@@ -51,9 +79,9 @@ export function getPayPalConfig() {
         : "https://api-m.sandbox.paypal.com",
     clientId: requireEnvironmentVariable("PAYPAL_CLIENT_ID"),
     clientSecret: requireEnvironmentVariable("PAYPAL_CLIENT_SECRET"),
-    monthlyPlanId: process.env.PAYPAL_VIP_MONTHLY_PLAN_ID || null,
-    annualPlanId: process.env.PAYPAL_VIP_ANNUAL_PLAN_ID || null,
-    legacyPlanId: process.env.PAYPAL_VIP_PLAN_ID || null,
+    monthlyPlanId,
+    annualPlanId,
+    legacyPlanId: normalizePayPalPlanId(process.env.PAYPAL_VIP_PLAN_ID || null, "PAYPAL_VIP_PLAN_ID"),
   };
 }
 
