@@ -5,6 +5,7 @@ import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { getSiteUrl } from "@/lib/site-url";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -14,12 +15,12 @@ export default function LoginPage() {
   const [errorMsg, setErrorMsg] = useState("");
   const router = useRouter();
 
-  // Handle Login Google via Redirect OAuth 
+  // Handle Login Google via Redirect OAuth
   const handleGoogleLogin = async () => {
     await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${window.location.origin}/dashboard`,
+        redirectTo: getSiteUrl("/dashboard"),
       },
     });
   };

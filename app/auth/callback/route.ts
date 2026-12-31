@@ -13,6 +13,14 @@ export async function GET(request: Request) {
     await supabase.auth.exchangeCodeForSession(code);
   }
 
-  // Paksa redirect ke dashboard setelah token didapat
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  if (siteUrl) {
+    try {
+      return NextResponse.redirect(new URL("/dashboard", siteUrl));
+    } catch {
+      console.error("NEXT_PUBLIC_SITE_URL is invalid.");
+    }
+  }
+
   return NextResponse.redirect(new URL("/dashboard", request.url));
 }

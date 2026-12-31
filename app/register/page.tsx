@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import SiteFooter from "@/components/SiteFooter";
+import { getSiteUrl } from "@/lib/site-url";
 
 export default function RegisterPage() {
   const [fullName, setFullName] = useState("");
@@ -25,7 +26,7 @@ export default function RegisterPage() {
     await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${window.location.origin}/dashboard`,
+        redirectTo: getSiteUrl("/dashboard"),
       },
     });
   };

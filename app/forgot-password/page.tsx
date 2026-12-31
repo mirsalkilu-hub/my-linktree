@@ -6,6 +6,7 @@ import { supabase } from "@/lib/supabase";
 import toast from "react-hot-toast";
 import { Mail, ArrowLeft } from "lucide-react";
 import SiteFooter from "@/components/SiteFooter";
+import { getSiteUrl } from "@/lib/site-url";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
@@ -16,7 +17,7 @@ export default function ForgotPasswordPage() {
     e.preventDefault();
     setLoading(true);
 
-    const redirectUrl = `${window.location.origin}/reset-password`;
+    const redirectUrl = getSiteUrl("/reset-password");
 
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: redirectUrl,
