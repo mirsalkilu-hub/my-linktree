@@ -28,7 +28,7 @@ export default function ContactPage() {
             </p>
           </div>
           <a
-            href="https://portfolio.gameskilu.com/"
+            href="https://portofolio.gameskilu.com/"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-950/40 transition hover:-translate-y-0.5 hover:bg-indigo-500"
@@ -38,7 +38,7 @@ export default function ContactPage() {
           </a>
         </div>
         <p className="relative mt-5 break-all border-t border-white/10 pt-4 text-xs text-slate-400">
-          portfolio.gameskilu.com
+          portofolio.gameskilu.com
         </p>
       </section>
 
